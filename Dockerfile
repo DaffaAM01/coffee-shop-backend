@@ -34,14 +34,15 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     libxml2-dev \
     && docker-php-ext-install \
-        pdo \
-        pdo_mysql \
-        mbstring \
-        zip \
-        exif \
-        pcntl
+    pdo \
+    pdo_mysql \
+    mbstring \
+    zip \
+    exif \
+    pcntl \
+    bcmath
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
@@ -55,7 +56,10 @@ RUN mkdir -p storage/framework/views
 RUN mkdir -p storage/logs
 
 RUN chmod -R 775 storage bootstrap/cache
-
+RUN php artisan config:clear || true
+RUN php artisan cache:clear || true
+RUN php artisan route:clear || true
+RUN php artisan view:clear || true
 EXPOSE 10000
 
 CMD php artisan serve --host=0.0.0.0 --port=$PORT
