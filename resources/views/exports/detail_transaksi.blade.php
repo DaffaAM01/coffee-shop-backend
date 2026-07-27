@@ -1,103 +1,95 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
 </head>
-
 <body>
 
 <table>
 
-    {{-- ========================================================= --}}
-    {{-- JUDUL --}}
-    {{-- ========================================================= --}}
+<tr>
+    <td colspan="5"><strong>TOKO ABC</strong></td>
+</tr>
 
-    <tr>
-        <td colspan="6">TOKO ABC</td>
-    </tr>
+<tr>
+    <td colspan="5"><strong>DETAIL TRANSAKSI</strong></td>
+</tr>
 
-    <tr>
-        <td colspan="6">LAPORAN TRANSAKSI</td>
-    </tr>
+<tr></tr>
 
-    <tr>
-        <td colspan="6">
-            Tanggal Cetak :
-            {{ now()->format('d-m-Y H:i') }}
-        </td>
-    </tr>
+<tr>
+    <td><strong>Kode</strong></td>
+    <td>{{ $transaksi->kode_transaksi }}</td>
+</tr>
 
-    <tr></tr>
+<tr>
+    <td><strong>Pelanggan</strong></td>
+    <td>{{ $transaksi->nama_pelanggan }}</td>
+</tr>
 
-    {{-- ========================================================= --}}
-    {{-- HEADER --}}
-    {{-- ========================================================= --}}
+<tr>
+    <td><strong>Tanggal</strong></td>
+    <td>{{ \Carbon\Carbon::parse($transaksi->tanggal)->format('d-m-Y') }}</td>
+</tr>
 
-    <tr>
+<tr>
+    <td><strong>Jenis</strong></td>
+    <td>{{ $transaksi->tipe_transaksi }}</td>
+</tr>
 
-        <th>No</th>
+<tr>
+    <td><strong>Metode</strong></td>
+    <td>{{ $transaksi->metode_pembayaran }}</td>
+</tr>
 
-        <th>Kode Transaksi</th>
+<tr>
+    <td><strong>Status</strong></td>
+    <td>{{ $transaksi->status_pembayaran }}</td>
+</tr>
 
-        <th>Nama Pelanggan</th>
+@if($transaksi->tipe_transaksi=="Online")
+<tr>
+    <td><strong>Alamat</strong></td>
+    <td>{{ $transaksi->alamat }}</td>
+</tr>
+@endif
 
-        <th>Tanggal</th>
+<tr></tr>
 
-        <th>Total</th>
+<tr>
+    <th>No</th>
+    <th>Barang</th>
+     <th>Kategori</th>
+    <th>Harga</th>
+    <th>Qty</th>
+    <th>Subtotal</th>
+</tr>
 
-        <th>Status</th>
+@foreach($detail as $item)
 
-    </tr>
+<tr>
 
-    {{-- ========================================================= --}}
-    {{-- DATA --}}
-    {{-- ========================================================= --}}
+    <td>{{ $loop->iteration }}</td>
 
-    @forelse($transaksi as $item)
+    <td>{{ $item->barang->nama }}</td>
 
-    <tr>
+     <td>{{ $item->barang->kategori }}</td>
 
-        <td>
-            {{ $loop->iteration }}
-        </td>
+    <td>{{ $item->harga }}</td>
 
-        <td>
-            {{ $item->kode_transaksi }}
-        </td>
+    <td>{{ $item->jumlah }}</td>
 
-        <td>
-            {{ $item->nama_pelanggan }}
-        </td>
+    <td>{{ $item->subtotal }}</td>
 
-        <td>
-            {{ \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') }}
-        </td>
+</tr>
 
-        <td>
-            {{ $item->total }}
-        </td>
+@endforeach
 
-        <td>
-            {{ $item->status_pembayaran }}
-        </td>
+<tr></tr>
 
-    </tr>
 
-    @empty
-
-    <tr>
-
-        <td colspan="6">
-            Tidak ada data transaksi
-        </td>
-
-    </tr>
-
-    @endforelse
 
 </table>
 
 </body>
-
 </html>

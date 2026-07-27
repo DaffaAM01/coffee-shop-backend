@@ -68,60 +68,26 @@ class DetailTransaksiController extends Controller
 
         }
     }
-   public function exportExcel(Request $request)
+public function exportExcel($id)
 {
     return Excel::download(
-        new TransaksiExport($request->search),
-        'Laporan_Transaksi_' . now()->format('Ymd_His') . '.xlsx'
+        new DetailTransaksiExport($id),
+        'Detail_Transaksi.xlsx'
     );
 }
-public function exportPdf(Request $request)
+public function exportPdf($id)
 {
-    $query = Transaksi::query();
+    $transaksi = Transaksi::with([
+        'detailTransaksi.barang'
+    ])->findOrFail($id);
 
-    if ($request->search) {
-
-        $query->where(function ($q) use ($request) {
-
-            $q->where('kode_transaksi', 'like', "%{$request->search}%")
-              ->orWhere('nama_pelanggan', 'like', "%{$request->search}%");
-
-        });
-
-    }
-
-    $transaksi = $query
-        ->latest()
-        ->get();
-
-    $pdf = Pdf::loadView('pdf.transaksi', [
-
-        'transaksi'       => $transaksi,
-
-        'totalPendapatan' => $transaksi->sum('total'),
-
-        'totalTransaksi'  => $transaksi->count(),
-
-        'lunas'           => $transaksi
-                                ->where('status_pembayaran','Lunas')
-                                ->count(),
-
-        'belumBayar'      => $transaksi
-                                ->where('status_pembayaran','Belum Bayar')
-                                ->count(),
-
-        'online'          => $transaksi
-                                ->where('tipe_transaksi','Online')
-                                ->count(),
-
-        'offline'         => $transaksi
-                                ->where('tipe_transaksi','Offline')
-                                ->count(),
-
-    ]);
+    $pdf = Pdf::loadView(
+        'pdf.detail_transaksi',
+        compact('transaksi')
+    );
 
     return $pdf->download(
-        'Laporan_Transaksi_' . now()->format('Ymd_His') . '.pdf'
+        'Detail_Transaksi_'.$transaksi->kode_transaksi.'.pdf'
     );
 }
 }

@@ -26,8 +26,9 @@ class DetailTransaksiExport implements FromView, WithEvents
     public function view(): View
     {
         return view('exports.detail_transaksi', [
-            'transaksi' => $this->transaksi
-        ]);
+    'transaksi' => $this->transaksi,
+    'detail' => $this->transaksi->detailTransaksi
+]);
     }
 
     public function registerEvents(): array
@@ -44,8 +45,8 @@ class DetailTransaksiExport implements FromView, WithEvents
                 |--------------------------------------------------------------------------
                 */
 
-                $sheet->mergeCells('A1:E1');
-                $sheet->mergeCells('A2:E2');
+                $sheet->mergeCells('A1:F1');
+                $sheet->mergeCells('A2:F2');
 
                 $sheet->getStyle('A1:E2')->applyFromArray([
 
@@ -67,7 +68,7 @@ class DetailTransaksiExport implements FromView, WithEvents
                 |--------------------------------------------------------------------------
                 */
 
-                $sheet->getStyle('A14:E14')->applyFromArray([
+                $sheet->getStyle('A12:F12')->applyFromArray([
 
                     'font'=>[
                         'bold'=>true,
@@ -97,7 +98,7 @@ class DetailTransaksiExport implements FromView, WithEvents
 
                 $highestRow = $sheet->getHighestRow();
 
-                $sheet->getStyle("A14:E{$highestRow}")
+                $sheet->getStyle("A13:F{$highestRow}")
                     ->getBorders()
                     ->getAllBorders()
                     ->setBorderStyle(Border::BORDER_THIN);
@@ -225,11 +226,22 @@ class DetailTransaksiExport implements FromView, WithEvents
                 $sheet->setCellValue("A".($ringkasan+3),"Total Penjualan");
                 $sheet->setCellValue("B".($ringkasan+3),$detail->sum('subtotal'));
 
+                $sheet->setCellValue("A".($ringkasan+4),"Total Belanja");
+                $sheet->setCellValue("B".($ringkasan+4),$detail->sum('total'));
+
                 $sheet->getStyle("B".($ringkasan+3))
                     ->getNumberFormat()
                     ->setFormatCode('"Rp" #,##0');
 
                 $sheet->getStyle("A{$ringkasan}:B".($ringkasan+3))
+                    ->getBorders()
+                    ->getAllBorders()
+                    ->setBorderStyle(Border::BORDER_THIN);
+                    $sheet->getStyle("B".($ringkasan+4))
+                    ->getNumberFormat()
+                    ->setFormatCode('"Rp" #,##0');
+
+                $sheet->getStyle("A{$ringkasan}:B".($ringkasan+4))
                     ->getBorders()
                     ->getAllBorders()
                     ->setBorderStyle(Border::BORDER_THIN);

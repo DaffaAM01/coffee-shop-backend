@@ -18,13 +18,6 @@ class BarangController extends Controller
     {
         try {
 
-            if (!$request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Data hanya dapat diakses dalam format JSON'
-                ], 406);
-            }
-
             $barang = Barang::orderBy('id', 'asc')->get();
 
             return BarangResource::collection($barang)

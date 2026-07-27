@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DetailTransaksiController;
@@ -37,6 +38,18 @@ Route::get(
     '/transaksi/{id}/struk',
     [TransaksiController::class, 'printStruk']
 );
+Route::apiResource('barang', BarangController::class)
+    ->only(['index', 'show']);
+
+Route::apiResource('bahan-baku', BahanBakuController::class)
+    ->only(['index', 'show']);
+
+Route::apiResource('transaksi', TransaksiController::class)
+    ->only(['index', 'show']);
+
+
+Route::get('/dashboard', [DashboardController::class, 'index']);
+
 Route::middleware('auth:sanctum')->group(function () {
 
     // USER
@@ -50,7 +63,12 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // ADMIN MENU
 
-    Route::apiResource('barang', BarangController::class);
-    Route::apiResource('transaksi', TransaksiController::class);
-    Route::get('/dashboard', [DashboardController::class, 'index']);
+    Route::apiResource('barang', BarangController::class)
+        ->except(['index', 'show']);
+
+    Route::apiResource('bahan-baku', BahanBakuController::class)
+        ->except(['index', 'show']);
+
+    Route::apiResource('transaksi', TransaksiController::class)
+        ->except(['index', 'show']);
 });

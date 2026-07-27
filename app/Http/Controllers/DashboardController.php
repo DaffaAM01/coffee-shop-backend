@@ -25,21 +25,20 @@ class DashboardController extends Controller
             $totalTransaksi   = Transaksi::count('*');
             $stokMenipis      = Barang::where('stok', '<=', 5)->count();
 
-            // ================= GRAFIK BATANG =================
             $grafikQuery = Transaksi::select(
-                DB::raw('MONTH(tanggal) as bulan'),
-                DB::raw('SUM(total) as pendapatan')
-            )
-            ->whereYear('tanggal', $tahun);
+    DB::raw('EXTRACT(MONTH FROM tanggal) as bulan'),
+    DB::raw('SUM(total) as pendapatan')
+)
+->whereYear('tanggal', $tahun);
 
-            if (!empty($bulan) && $bulan != "semua") {
-                $grafikQuery->whereMonth('tanggal', $bulan);
-            }
+if (!empty($bulan) && $bulan != "semua") {
+    $grafikQuery->whereMonth('tanggal', $bulan);
+}
 
-            $grafik = $grafikQuery
-                ->groupBy(DB::raw('MONTH(tanggal)'))
-                ->orderBy(DB::raw('MONTH(tanggal)'))
-                ->get();
+$grafik = $grafikQuery
+    ->groupBy(DB::raw('EXTRACT(MONTH FROM tanggal)'))
+    ->orderBy(DB::raw('EXTRACT(MONTH FROM tanggal)'))
+    ->get();
 
             // ================= GRAFIK PIE =================
             $grafikPenjualan = DB::table('detail_transaksi')

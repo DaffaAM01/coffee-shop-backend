@@ -60,7 +60,7 @@ class TransaksiController extends Controller
                 'no_hp'=>'nullable|string|max:20',
                 'alamat'=>'nullable|string',
 
-                'metode_pembayaran'=>'required|in:Cash,Qris,Transfer,COD',
+                'metode_pembayaran' => 'required|in:Cash,QRIS,Transfer,COD',
                 'status_pembayaran'=>'required|in:Lunas,Belum Bayar',
                 'status_pesanan'=>'required|in:Pending,Diproses,Dikirim,Selesai,Dibatalkan',
                 'catatan'=>'nullable|string',
@@ -99,6 +99,7 @@ $kode = sprintf(
     $now->format('His'),
     $noUrut
 );
+
             // Simpan transaksi
             $transaksi = Transaksi::create([
 
@@ -234,16 +235,20 @@ $kode = sprintf(
 
     } catch (\Exception $e) {
 
-        return response()->json([
-            'success' => false,
-            'message' => 'Gagal mengambil riwayat',
-            'error' => $e->getMessage()
-        ],500);
+    DB::rollBack();
 
-    }
+    return response()->json([
+        'success' => false,
+        'message' => 'Gagal menyimpan transaksi',
+        'error' => $e->getMessage(),
+        'trace' => $e->getTraceAsString(),
+    ],500);
+
+}
 }
 public function update(Request $request, string $id)
 {
+    dd($request->all());
     DB::beginTransaction();
 
     try {
@@ -256,7 +261,7 @@ public function update(Request $request, string $id)
             'no_hp' => 'nullable|string|max:20',
             'alamat' => 'nullable|string',
 
-            'metode_pembayaran' => 'required|in:Cash,Qris,Transfer,COD',
+            'metode_pembayaran' => 'required|in:Cash,QRIS,Transfer,COD',
             'status_pembayaran' => 'required|in:Lunas,Belum Bayar',
             'status_pesanan' => 'required|in:Pending,Diproses,Dikirim,Selesai,Dibatalkan',
 
@@ -391,19 +396,16 @@ public function update(Request $request, string $id)
 
     } catch (\Exception $e) {
 
-        DB::rollBack();
+    DB::rollBack();
 
-        return response()->json([
+    return response()->json([
+        'success' => false,
+        'message' => 'Gagal menyimpan transaksi',
+        'error' => $e->getMessage(),
+        'trace' => $e->getTraceAsString(),
+    ],500);
 
-            'success' => false,
-
-            'message' => 'Gagal mengupdate transaksi',
-
-            'error' => $e->getMessage()
-
-        ],500);
-
-    }
+}
 }
 public function exportPdf(Request $request)
 {

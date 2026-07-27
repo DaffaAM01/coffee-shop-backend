@@ -14,14 +14,12 @@ class AuthController extends Controller
         $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
-            'no_hp' => 'required|string|max:20|unique:users,no_hp',
             'password' => 'required|min:6|confirmed',
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'no_hp' => $request->no_hp,
             'password' => Hash::make($request->password),
             'role' => 'user',
         ]);
@@ -33,7 +31,6 @@ class AuthController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                'no_hp' => $user->no_hp,
                 'role' => $user->role,
             ]
         ], 201);
@@ -70,7 +67,6 @@ class AuthController extends Controller
         'id' => $user->id,
         'name' => $user->name,
         'email' => $user->email,
-        'no_hp' => $user->no_hp,
         'role' => $user->role,
     ],
 ]);

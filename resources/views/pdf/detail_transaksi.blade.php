@@ -208,7 +208,7 @@ DETAIL TRANSAKSI PENJUALAN
 
 <tbody>
 
-@foreach($detail as $item)
+@foreach($transaksi->detailTransaksi as $item)
 
 <tr>
 
