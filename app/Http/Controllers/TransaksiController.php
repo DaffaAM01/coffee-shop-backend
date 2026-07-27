@@ -167,6 +167,12 @@ $kode = sprintf(
             ],201);
 
         } catch (\Exception $e){
+              \Log::error('TRANSAKSI ERROR', [
+        'message' => $e->getMessage(),
+        'line' => $e->getLine(),
+        'file' => $e->getFile(),
+        'trace' => $e->getTraceAsString(),
+    ]);
 
             DB::rollBack();
 
@@ -395,6 +401,12 @@ public function update(Request $request, string $id)
         ]);
 
     } catch (\Exception $e) {
+          \Log::error('TRANSAKSI ERROR', [
+        'message' => $e->getMessage(),
+        'line' => $e->getLine(),
+        'file' => $e->getFile(),
+        'trace' => $e->getTraceAsString(),
+    ]);
 
     DB::rollBack();
 
