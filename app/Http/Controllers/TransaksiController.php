@@ -66,7 +66,7 @@ class TransaksiController extends Controller
                 'catatan'=>'nullable|string',
 
                 'barang'=>'required|array|min:1',
-                'barang.*.barang_id'=>'required|exists:barang,id',
+                'barang.*.barang_id'=>'required|integer',
                 'barang.*.jumlah'=>'required|integer|min:1',
 
             ]);
@@ -273,7 +273,7 @@ public function update(Request $request, string $id)
             'catatan' => 'nullable|string',
 
             'barang' => 'required|array|min:1',
-            'barang.*.barang_id' => 'required|exists:barang,id',
+            'barang.*.barang_id'=>'required|integer',
             'barang.*.jumlah' => 'required|integer|min:1',
 
         ]);
